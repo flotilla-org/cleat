@@ -811,7 +811,7 @@ fn attach_error_result(error: crate::session::AttachError) -> ExecResult {
 
 fn relay_socket(
     socket: &std::path::Path,
-    id: Result<&str, &str>,
+    id: &str,
     role: ChannelRole,
     attachment: &AttachmentFlags,
     strict: bool,
@@ -819,7 +819,6 @@ fn relay_socket(
     program_status: crate::attach_status::ProgramStatusMode,
 ) -> ExecResult {
     (|| {
-        let id = id?;
         crate::socket_client::ensure_supported()?;
         let handlers = crate::platform::terminal::AttachSignalHandlers::install()?;
         crate::socket_client::attach(socket, id, attachment.clone().resolve(), role, strict, take)?
@@ -841,11 +840,11 @@ fn execute_socket(cli: &Cli) -> Option<ExecResult> {
             program_status,
             ..
         } => {
-            let id = id.as_deref().ok_or("--socket requires a session ID");
+            let id = id.as_deref().expect("clap requires an ID with --socket");
             Some(relay_socket(socket, id, ChannelRole::Controller, attachment, *strict, *take, *program_status))
         }
         Command::Watch { connection: ConnectionOptions { socket: Some(socket), .. }, id, attachment, program_status } => {
-            Some(relay_socket(socket, Ok(id.as_str()), ChannelRole::Watcher, attachment, false, false, *program_status))
+            Some(relay_socket(socket, id.as_str(), ChannelRole::Watcher, attachment, false, false, *program_status))
         }
         Command::Packets { socket: Some(socket), id, count } => Some(
             (|| {

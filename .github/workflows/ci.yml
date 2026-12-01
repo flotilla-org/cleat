@@ -134,7 +134,7 @@ jobs:
 
   windows-core:
     name: Windows build and core tests
-    runs-on: windows-latest
+    runs-on: windows-2025
     needs: fmt
     steps:
       - uses: actions/checkout@v4
@@ -159,7 +159,7 @@ jobs:
 
   windows-ghostty-vt:
     name: Windows Ghostty VT build and test
-    runs-on: windows-latest
+    runs-on: windows-2025
     needs: fmt
     timeout-minutes: 60
     steps:

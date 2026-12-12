@@ -5,8 +5,9 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 clipboard_fixture_dir="$(mktemp -d)"
 trap 'rm -rf "$clipboard_fixture_dir"' EXIT
 cd "$repo_root"
+target_dir="$(cargo metadata --format-version 1 --no-deps --locked | jq -er '.target_directory')"
 cargo build -p cleat --locked --features ghostty-vt
-clipboard_target_dir="${CARGO_TARGET_DIR:-$repo_root/target}/debug"
+clipboard_target_dir="$target_dir/debug"
 case "$(uname -s)" in
   Darwin) export DYLD_LIBRARY_PATH="$clipboard_target_dir:$repo_root/.tools/ghostty-install/lib${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}" ;;
   *) export LD_LIBRARY_PATH="$clipboard_target_dir:$repo_root/.tools/ghostty-install/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ;;

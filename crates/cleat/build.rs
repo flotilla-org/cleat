@@ -25,9 +25,9 @@ fn main() {
         println!("cargo:warning=Ghostty is currently the only functional VT engine");
         println!("cargo:warning=passthrough is a placeholder/testing engine only");
         if cfg!(target_os = "windows") {
-            println!("cargo:warning=run ./tools/prepare-ghostty-vt.ps1 and rebuild with default features for a functional binary");
+            println!("cargo:warning=run ./tools/prepare-ghostty-vt.ps1 and rebuild with --features ghostty-vt for a functional binary");
         } else {
-            println!("cargo:warning=run ./tools/prepare-ghostty-vt.sh and rebuild with default features for a functional binary");
+            println!("cargo:warning=run ./tools/prepare-ghostty-vt.sh and rebuild with --features ghostty-vt for a functional binary");
         }
         return;
     }
@@ -284,7 +284,7 @@ fn missing_ghostty_install_message(prefix: &Path, reason: String) -> String {
         format!(
             "ghostty-vt feature requires a prepared Ghostty install prefix. {reason}.\n\
 run ./tools/prepare-ghostty-vt.ps1 and retry with:\n\
-$env:CLEAT_GHOSTTY_PREFIX=\"{}\"; $env:PATH=\"{}\\bin;{}\\lib;$env:PATH\"; cargo build -p cleat --locked",
+$env:CLEAT_GHOSTTY_PREFIX=\"{}\"; $env:PATH=\"{}\\bin;{}\\lib;$env:PATH\"; cargo build -p cleat --locked --features ghostty-vt",
             prefix.display(),
             prefix.display(),
             prefix.display()
@@ -293,7 +293,7 @@ $env:CLEAT_GHOSTTY_PREFIX=\"{}\"; $env:PATH=\"{}\\bin;{}\\lib;$env:PATH\"; cargo
         format!(
             "ghostty-vt feature requires a prepared Ghostty install prefix. {reason}.\n\
 run ./tools/prepare-ghostty-vt.sh and retry with:\n\
-CLEAT_GHOSTTY_PREFIX=\"{}\" cargo build -p cleat --locked",
+CLEAT_GHOSTTY_PREFIX=\"{}\" cargo build -p cleat --locked --features ghostty-vt",
             prefix.display()
         )
     }

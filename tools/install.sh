@@ -6,6 +6,9 @@ INSTALL_DIR="${CLEAT_INSTALL_DIR:-$HOME/.local}"
 BIN_DIR="$INSTALL_DIR/bin"
 LIB_DIR="$INSTALL_DIR/lib"
 
+# Resolve Cargo paths from the same directory as the build.
+TARGET_DIR="$(cd "$REPO_ROOT" && cargo metadata --format-version 1 --no-deps --locked | jq -er '.target_directory')"
+
 # Build ghostty-vt if needed
 "$REPO_ROOT/tools/prepare-ghostty-vt.sh"
 
@@ -20,7 +23,7 @@ echo "Building cleat..."
 # Install binary and, if dynamic Ghostty linkage is used, the dylib
 mkdir -p "$BIN_DIR" "$LIB_DIR"
 
-cp "$REPO_ROOT/target/release/cleat" "$BIN_DIR/cleat"
+cp "$TARGET_DIR/release/cleat" "$BIN_DIR/cleat"
 
 if [[ ! -f "$GHOSTTY_PREFIX/lib/libghostty-vt.a" ]]; then
   case "$(uname -s)" in

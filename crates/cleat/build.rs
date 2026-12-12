@@ -21,7 +21,7 @@ fn main() {
 
     if env::var_os("CARGO_FEATURE_GHOSTTY_VT").is_none() {
         println!("cargo:rustc-env=CLEAT_FUNCTIONAL_VT_AVAILABLE=0");
-        println!("cargo:warning=building cleat without ghostty-vt (--no-default-features); this binary is non-functional for real terminal usage");
+        println!("cargo:warning=building cleat without ghostty-vt; this binary is non-functional for real terminal usage");
         println!("cargo:warning=Ghostty is currently the only functional VT engine");
         println!("cargo:warning=passthrough is a placeholder/testing engine only");
         if cfg!(target_os = "windows") {

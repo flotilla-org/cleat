@@ -124,7 +124,7 @@ for ownership, resource limits and the provider ABI / packet protocol rollout.
 
 ## Development
 
-Default builds use the Rust-only placeholder engine for development and testing. Enable `ghostty-vt` for a functional terminal.
+Default builds use the Rust-only placeholder engine for development and testing. The plain workspace test suite exercises the placeholder engine. Prepare Ghostty and repeat the workspace tests with `--features ghostty-vt` to exercise the functional terminal paths.
 
 ```bash
 cargo build --locked

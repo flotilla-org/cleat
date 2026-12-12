@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # Run the real C caller against a fresh, private embedded runtime.
+if ! command -v jq >/dev/null 2>&1; then
+  echo "Install jq to read Cargo's target directory from cargo metadata." >&2
+  exit 1
+fi
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 clipboard_fixture_dir="$(mktemp -d)"
 trap 'rm -rf "$clipboard_fixture_dir"' EXIT

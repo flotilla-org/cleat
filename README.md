@@ -1,3 +1,5 @@
+> **This repository has moved into the flotilla monorepo, as `cleat/` in [flotilla-org/flotilla](https://github.com/flotilla-org/flotilla/tree/main/cleat).** Open pull requests there; pushes here are refused. Issues stay here for now.
+
 # cleat
 
 Session daemon with a structured control plane for agents and terminal persistence.
